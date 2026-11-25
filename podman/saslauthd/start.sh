@@ -1,15 +1,5 @@
 source /config/podman/common/common.sh
-systemctl | grep -v container | grep saslauthd
-if [ $? -eq 0 ]; then
-        systemctl disable saslauthd
-        systemctl stop saslauthd
-fi
-podman ps -a | grep saslauthd
-if [ $? -eq 0 ]; then
-  podman stop saslauthd
-  podman rm saslauthd
-  podman pull $registry/saslauthd-root:latest
-fi
+stop_container saslauthd
 if [ ! -d $datadir/run/saslauthd ]; then
   mkdir -p  $datadir/run/saslauthd
 fi
@@ -25,7 +15,4 @@ $label \
 --name=saslauthd \
 $registry/saslauthd-root:latest
 sleep 3
-podman generate systemd --new --files --name saslauthd
-cp *.service /etc/systemd/system
-systemctl daemon-reload
-systemctl enable container-saslauthd
+configure_systemd_service saslauthd
