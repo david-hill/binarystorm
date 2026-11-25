@@ -1,15 +1,5 @@
 source /config/podman/common/common.sh
-systemctl | grep -v container | grep -q postfix
-if [ $? -eq 0 ]; then
-	systemctl disable postfix
-	systemctl stop postfix
-fi
-podman ps -a | grep -q postfix
-if [ $? -eq 0 ]; then
-  podman stop postfix
-  podman rm postfix
-  podman pull $registry/postfix-root:latest
-fi
+stop_container postfix
 directories="active bounce corrupt defer deferred flush hold incoming maildrop pid private public saved trace"
 for directory in $directories; do
   if [ ! -d  /var/spool/postfix/$directory ]; then
@@ -47,8 +37,4 @@ $postfixargs \
 --name=postfix \
 $registry/postfix-root:latest
 sleep 3
-podman generate systemd --new --files --name postfix
-cp *.service /etc/systemd/system
-systemctl daemon-reload
-systemctl enable container-postfix
-
+configure_systemd_service postfix
