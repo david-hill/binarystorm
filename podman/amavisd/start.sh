@@ -11,15 +11,15 @@ chgrp 998 $datadir/var/lib/clamav -R
 chgrp -R 998 $datadir/run/clamd.scan
 podman  run -d -h $(hostname) --network ipv6 --ip6 fd00::4 --ip 10.89.0.4 \
 $label \
--v $gitlocation/etc/mail/spamassassin/local.cf:/etc/mail/spamassassin/local.cf:ro \
--v $gitlocation/etc/mail/spamassassin/v310.pre:/etc/mail/spamassassin/v310.pre:ro \
--v $gitlocation/etc/amavisd:/etc/amavisd:ro \
--v $gitlocation/podman/common/etc/resolv.conf:/etc/resolv.conf:ro \
+-v $gitlocation/etc/mail/spamassassin/local.cf:/etc/mail/spamassassin/local.cf:ro,z \
+-v $gitlocation/etc/mail/spamassassin/v310.pre:/etc/mail/spamassassin/v310.pre:ro,z \
+-v $gitlocation/etc/amavisd:/etc/amavisd:ro,z \
+-v $gitlocation/podman/common/etc/resolv.conf:/etc/resolv.conf:ro,z \
 -v $datadir/var/spool/amavisd:/var/spool/amavisd:z \
--v $datadir/var/lib/spamassassin:/var/lib/spamassassin:ro \
+-v $datadir/var/lib/spamassassin:/var/lib/spamassassin:ro,z \
 -v $datadir/run/amavisd:/run/amavisd:z \
 -v $datadir/run/clamd.scan:/run/clamd.scan:z \
--v $datadir/var/lib/clamav:/var/lib/clamav:ro \
+-v $datadir/var/lib/clamav:/var/lib/clamav:ro,z \
 --mount=type=bind,src=/dev/log,dst=/dev/log \
 --hosts-file $gitlocation/podman/common/hosts \
 --name=amavisd \

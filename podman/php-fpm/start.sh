@@ -11,19 +11,19 @@ mkdir -p $datadir/var/lib/sql
 chown -R 48:48 $datadir/var/lib/sql
 mkdir -p $datadir/run/saslauthd
 if [[ $(hostname) =~ dns01 ]]; then
-  volargs="-v $gitlocation/etc/roundcubemail/config.inc.php:/etc/roundcubemail/config.inc.php:ro"
+  volargs="-v $gitlocation/etc/roundcubemail/config.inc.php:/etc/roundcubemail/config.inc.php:ro,z"
 else
-  volargs="-v $gitlocation/etc/roundcubemail/backup_mx/config.inc.php:/etc/roundcubemail/config.inc.php:ro"
+  volargs="-v $gitlocation/etc/roundcubemail/backup_mx/config.inc.php:/etc/roundcubemail/config.inc.php:ro,z"
 fi
 
 podman run -d --network ipv6 --ip6 fd00::7 --ip 10.89.0.7 \
 $label \
--v $datadir/run/php-fpm:/run/php-fpm \
+-v $datadir/run/php-fpm:/run/php-fpm:z \
 -v $datadir/run/saslauthd:/run/saslauthd:z \
--v $gitlocation/etc/php.d:/etc/php.d \
--v $gitlocation/etc/php-fpm.d:/etc/php-fpm.d \
--v $gitlocation/etc/php-fpm.conf:/etc/php-fpm.conf \
--v $gitlocation/etc/php.ini:/etc/php.ini \
+-v $gitlocation/etc/php.d:/etc/php.d:ro,z \
+-v $gitlocation/etc/php-fpm.d:/etc/php-fpm.d:ro,z \
+-v $gitlocation/etc/php-fpm.conf:/etc/php-fpm.conf:ro,z \
+-v $gitlocation/etc/php.ini:/etc/php.ini:ro,z \
 $volargs \
 -v $datadir/var/lib/sql:/var/lib/sql:z \
 -v $datadir/var/log/php-fpm:/var/log/php-fpm:z \
