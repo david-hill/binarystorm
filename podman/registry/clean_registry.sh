@@ -1,5 +1,11 @@
 keep=7
 
+ro=$(podman inspect registry --format '{{range .Mounts}}{{if eq .Source "/var/lib/registry"}}{{json .RW}}{{end}}{{end}}')
+if [[ "$ro" == "false" ]]; then
+  echo "Registry is read-only, quitting."
+  exit 1
+fi
+
 for repo in $( bash show_catalog.sh | grep -E -v "\[|\]"); do
   echo "--------------"
   repo=${repo/\"/}
