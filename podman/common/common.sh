@@ -27,6 +27,7 @@ function configure_systemd_service {
   cp *.service /etc/systemd/system
   systemctl daemon-reload
   systemctl enable container-$service
+  systemctl restart container-$service
   }
 function myrelease {
   version=$1
