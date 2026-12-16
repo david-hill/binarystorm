@@ -6,7 +6,7 @@ for directory in $directories; do
 done
 chown 995 $datadir/run/clamd.scan
 chown 995 $datadir/var/lib/clamav
-podman run -d --network ipv6 --ip6 fd00::10 --ip 10.89.0.10 -h $(hostname) \
+podman create --replace --network ipv6 --ip6 fd00::10 --ip 10.89.0.10 -h $(hostname) \
 $label \
 -v $gitlocation/etc/freshclam.conf:/etc/freshclam.conf:ro,z \
 -v $datadir/var/lib/clamav:/var/lib/clamav:z \

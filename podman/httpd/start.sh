@@ -17,7 +17,7 @@ portargs=''
 else
 portargs='-p [::]:80:80/tcp -p [::]:443:443/tcp'
 fi
-podman run -d --network ipv6 --ip6 fd00::6 --ip 10.89.0.6 -p 80:80/tcp -p 443:443/tcp $portargs \
+podman create --replace --network ipv6 --ip6 fd00::6 --ip 10.89.0.6 -p 80:80/tcp -p 443:443/tcp $portargs \
 $label \
 -v $gitlocation/etc/httpd/conf/httpd.conf:/etc/httpd/conf/httpd.conf:ro,z \
 -v $gitlocation/etc/httpd/conf.d:/etc/httpd/conf.d:ro,z \

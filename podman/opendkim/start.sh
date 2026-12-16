@@ -1,7 +1,7 @@
 source /config/podman/common/common.sh
 stop_container opendkim
 chgrp -R 998 /etc/opendkim/keys
-podman  run -d --network ipv6 --ip6 fd00::12 --ip 10.89.0.12 -p 8891:8891/tcp -h $(hostname) \
+podman create --replace --network ipv6 --ip6 fd00::12 --ip 10.89.0.12 -p 8891:8891/tcp -h $(hostname) \
 $label \
 -v $gitlocation/etc/opendkim.conf:/etc/opendkim.conf:ro,z \
 -v $gitlocation/etc/opendkim/TrustedHosts:/etc/opendkim/TrustedHosts:ro,z \

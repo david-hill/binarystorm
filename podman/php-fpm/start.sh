@@ -16,7 +16,7 @@ else
   volargs="-v $gitlocation/etc/roundcubemail/backup_mx/config.inc.php:/etc/roundcubemail/config.inc.php:ro,z"
 fi
 
-podman run -d --network ipv6 --ip6 fd00::7 --ip 10.89.0.7 \
+podman create --replace --network ipv6 --ip6 fd00::7 --ip 10.89.0.7 \
 $label \
 -v $datadir/run/php-fpm:/run/php-fpm:z \
 -v $datadir/run/saslauthd:/run/saslauthd:z \

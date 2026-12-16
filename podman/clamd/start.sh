@@ -5,7 +5,7 @@ for directory in $directories; do
   mkdir -p $directory
 done
 chown 995 $datadir/run/clamd.scan
-podman  run -d --network ipv6 --ip6 fd00::8 --ip 10.89.0.8 -h $(hostname) \
+podman create --replace --network ipv6 --ip6 fd00::8 --ip 10.89.0.8 -h $(hostname) \
 $label \
 -v $gitlocation/etc/clamd.d:/etc/clamd.d:ro,z \
 -v $datadir/run/clamd.scan/:/run/clamd.scan/:z \
